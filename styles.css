@@ -80,3 +80,21 @@ h1 {
 .cell[data-mark="O"] {
   color: var(--mark-o);
 }
+
+.reset {
+  margin-top: 1.25rem;
+  padding: 0.6rem 1.25rem;
+  border: 2px solid #3a4a63;
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.reset:hover {
+  background: var(--cell-hover);
+  border-color: var(--accent);
+}
