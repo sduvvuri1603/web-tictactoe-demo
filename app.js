@@ -1,6 +1,7 @@
 (() => {
   const boardElement = document.getElementById("board");
   const statusElement = document.getElementById("status");
+  const resetButton = document.getElementById("reset");
 
   const WIN_LINES = [
     [0, 1, 2],
@@ -14,7 +15,7 @@
   ];
 
   /** @type {(null | "X" | "O")[]} */
-  const cells = Array(9).fill(null);
+  let cells = Array(9).fill(null);
   let currentPlayer = "X";
   /** @type {null | "X" | "O" | "draw"} */
   let gameResult = null;
@@ -94,6 +95,16 @@
       boardElement.appendChild(button);
     }
   }
+
+  function resetGame() {
+    cells = Array(9).fill(null);
+    currentPlayer = "X";
+    gameResult = null;
+    createBoard();
+    updateStatus();
+  }
+
+  resetButton.addEventListener("click", resetGame);
 
   createBoard();
   updateStatus();
